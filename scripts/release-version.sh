@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Bump theme version from the latest GitHub release (or theme.json on first release).
+# Bump theme version from the latest GitHub release (or theme.json on first release,
+# or when theme.json is already higher than the latest release).
 # Writes version/tag to GITHUB_OUTPUT and updates theme/theme.json.
 #
 # Env:
@@ -29,7 +30,15 @@ if [ -z "$latest" ] || [ "$latest" = "null" ]; then
   latest=$(git tag -l 'v*' --sort=-v:refname 2>/dev/null | head -n1 || true)
 fi
 
+newer_than() { # $1 > $2 (semver, no pre-release)
+  [ "$1" != "$2" ] && [ "$(printf '%s\n%s\n' "$1" "$2" | sort -V | tail -n1)" = "$1" ]
+}
+
 if [ -z "$latest" ] || [ "$latest" = "null" ]; then
+  new="$theme_version"
+elif newer_than "$theme_version" "${latest#v}"; then
+  # theme.json was bumped by hand above the last release (e.g. a minor release
+  # already live in the shop): keep it instead of counting up from the old tag.
   new="$theme_version"
 else
   ver="${latest#v}"

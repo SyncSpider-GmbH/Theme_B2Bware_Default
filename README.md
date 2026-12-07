@@ -56,6 +56,10 @@ the release. No manual tags needed.
 For a **minor** or **major** bump, run **Actions → Build theme zip → Run workflow**
 and pick the bump type.
 
+If `theme/theme.json` already holds a **higher** version than the latest release
+(for example you set `0.8.0` by hand for a release that is already live in a shop), CI keeps
+that version and releases it instead of counting up from the old tag.
+
 The version-bump commit uses `[skip ci]` so it does not trigger another release.
 
 ### Build locally
