@@ -6,6 +6,9 @@
   main, footer: `px-3 sm:px-4`), so content and product images use more of the screen width.
 - Category overview: category images fill their square tile (`object-cover` instead of
   `object-contain`), like the product cards and the product gallery already do.
+- Builder pages: a section with a single text widget grows with its text (no clipped text on 320 px
+  phones, no large empty gap above the footer on wider ones). Home page and multi-widget sections
+  keep their fixed grid.
 
 ## 2026-11-27
 
