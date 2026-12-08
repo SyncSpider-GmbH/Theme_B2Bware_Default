@@ -32,7 +32,7 @@
                                         <img
                                             src="@storefrontImage(data_get($category, 'resolved_main_media.media_url') ?? data_get($category, 'media.0.media_url') ?? data_get($category, 'seo.image.public_url') ?? data_get($category, 'seo.seo_image.public_url'), 320, 320, 85)"
                                             alt="{{ data_get($category, 'name', '') }}"
-                                            class="h-full w-full object-contain"
+                                            class="h-full w-full object-cover"
                                             loading="lazy"
                                         >
                                     @else

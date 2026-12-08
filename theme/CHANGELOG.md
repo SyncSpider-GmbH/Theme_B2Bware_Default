@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-08
+
+- Phones: page side margins 12 px instead of 16 px below `sm:` (header bar, topbar, mobile search,
+  main, footer: `px-3 sm:px-4`), so content and product images use more of the screen width.
+- Category overview: category images fill their square tile (`object-cover` instead of
+  `object-contain`), like the product cards and the product gallery already do.
+
 ## 2026-11-27
 
 - Search dropdown: without facet groups the results use the full panel width instead of the
