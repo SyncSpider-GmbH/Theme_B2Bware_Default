@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08 (3)
+
+- Category pages that list subcategories: below `desktop:` the category list sits behind a "Filters"
+  button and opens in the same dialog as on product listings, instead of standing open above the
+  subcategory tiles (it took a full phone screen).
+
 ## 2026-12-08 (2)
 
 - Builder pages on phones: below 640 px sections drop their own side padding, so content lines up
