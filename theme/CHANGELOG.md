@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08 (2)
+
+- Builder pages on phones: below 640 px sections drop their own side padding, so content lines up
+  with the 12 px page margin instead of sitting 36 px from the edge; sections with a background colour
+  run edge to edge and keep the margin inside.
+
 ## 2026-12-08
 
 - Phones: page side margins 12 px instead of 16 px below `sm:` (header bar, topbar, mobile search,
