@@ -3,7 +3,7 @@
     {{-- Owner-editable, full-width footer promo (site-wide). Renders nothing
          until a shop manager assigns a widget to the 'footer.promo' slot. --}}
     @storefrontSlot('footer.promo')
-    <div class="storefront-footer__top mx-auto grid w-full max-w-desktop grid-cols-1 gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="storefront-footer__top mx-auto grid w-full max-w-desktop grid-cols-1 gap-8 px-3 sm:px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
         @section('footer.brand')
             <div class="storefront-footer__brand flex flex-col gap-4">
                 <a href="@routeUrl('store.home')" class="inline-flex hover:no-underline" aria-label="{{ $store['name'] }}">
@@ -146,7 +146,7 @@
 
     @section('footer.copyright')
         <div class="storefront-footer__bottom border-t border-neutral-white/10">
-            <div class="mx-auto w-full max-w-desktop px-4 py-4">
+            <div class="mx-auto w-full max-w-desktop px-3 sm:px-4 py-4">
                 <p class="m-0 text-sm text-neutral-white/50">&copy; {{ now()->year }} {{ $store['name'] }}. @t('All rights reserved.')</p>
                 {{-- Owner-editable footer note. Renders nothing until a shop
                      manager assigns content to the 'footer-note' slot. --}}

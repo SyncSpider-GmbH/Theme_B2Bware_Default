@@ -877,3 +877,10 @@ dialog {
 .mobile-menu__cta--ghost { background: transparent; color: inherit; border: 1px solid rgba(255, 255, 255, .6); }
 .mobile-menu__cta:hover, .mobile-menu__pill:hover { text-decoration: none; opacity: .9; }
 .mobile-menu__block--contact a { color: var(--color-primary, #2b62f0); }
+
+/* Builder content pages: a single text widget in a section grows with its text. Builder cells have a fixed
+   height (rowSpan x rowHeight) and clip what does not fit, so one height never suits every width of a
+   breakpoint: long texts are cut on 320 px phones or leave large gaps above the footer on wider ones.
+   The home page and multi-widget sections keep their grid. Remove once the Builder offers content height. */
+.page:not([data-home="1"]) .b2bware-grid:has(> .b2bware-item:only-child > .b2bware-text) { grid-template-rows: none !important; grid-auto-rows: auto !important; }
+.page:not([data-home="1"]) .b2bware-grid > .b2bware-item:only-child:has(> .b2bware-text) { grid-row: auto !important; height: auto !important; overflow: visible; }

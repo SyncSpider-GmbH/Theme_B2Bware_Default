@@ -51,7 +51,7 @@
          pages). Renders nothing until a page provides one. --}}
     @yield('hero')
 
-    <main class="storefront__main flex-1 w-full mx-auto max-w-desktop px-4 py-6 flex flex-col gap-4">
+    <main class="storefront__main flex-1 w-full mx-auto max-w-desktop px-3 sm:px-4 py-6 flex flex-col gap-4">
         @unless($hideChrome ?? false)
             @section('breadcrumbs')
                 @include('partials.breadcrumbs')

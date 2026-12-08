@@ -4,7 +4,7 @@
         {{-- Always rendered so the light/dark theme toggle stays reachable even
              when the store has no contact details and only one locale. --}}
         <div class="storefront-header__banner bg-secondary text-secondary-content">
-            <div class="mx-auto flex w-full max-w-desktop items-center justify-between gap-4 px-4 py-1.5">
+            <div class="mx-auto flex w-full max-w-desktop items-center justify-between gap-4 px-3 sm:px-4 py-1.5">
                     <div class="storefront-header__contact flex min-w-0 items-center gap-3 text-sm text-secondary-content sm:gap-5">
                         @if(!empty($store['contact_phone']))
                             <a href="tel:{{ $store['contact_phone'] }}" class="flex min-w-0 items-center gap-1.5 text-secondary-content hover:no-underline">
@@ -63,7 +63,7 @@
     @show
 
     {{-- Row 1 — main bar: logo, search, and the account/cart/favorites cluster --}}
-    <div class="storefront-header__bar mx-auto flex w-full max-w-desktop items-center gap-4 px-4 py-3 lg:gap-8">
+    <div class="storefront-header__bar mx-auto flex w-full max-w-desktop items-center gap-4 px-3 sm:px-4 py-3 lg:gap-8">
         @section('header.brand')
             <a class="storefront-header__brand flex shrink-0 items-center hover:no-underline" href="@routeUrl('store.home')" aria-label="{{ $store['name'] }}">
                 @if(!empty($store['logo']))
@@ -190,7 +190,7 @@
     {{-- Row 1b — mobile search: full-width search on its own row on small screens --}}
     @section('header.search-mobile')
         @if($store['catalog_enabled'] ?? true)
-        <form id="header-search-mobile" @if(($searchQuery ?? '') === '') hidden @endif class="storefront-header__search-mobile mx-auto w-full max-w-desktop px-4 pb-3 md:hidden" method="get" action="@routeUrl('store.products')" role="search" data-live-search-form
+        <form id="header-search-mobile" @if(($searchQuery ?? '') === '') hidden @endif class="storefront-header__search-mobile mx-auto w-full max-w-desktop px-3 sm:px-4 pb-3 md:hidden" method="get" action="@routeUrl('store.products')" role="search" data-live-search-form
             data-label-suggestions="@t('Search suggestions')" data-label-filters="@t('Filters')"
             data-label-empty="@t('No products found')" data-label-all="@t('Show all results')">
             <div class="relative w-full">
