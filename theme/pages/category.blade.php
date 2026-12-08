@@ -149,7 +149,22 @@
             @section('category.children')
             <div class="catalog catalog--children flex flex-col gap-6 desktop:flex-row desktop:items-start">
                 @if(($categoryFacet ?? collect())->isNotEmpty() && !($showProducts ?? false))
-                    <aside class="catalog__filters w-full shrink-0 desktop:w-64">
+                    {{-- Below `desktop:` the category list sits behind a "Filters" button (same dialog as on product
+                         listings) instead of standing open above the subcategories. --}}
+                    <button type="button" data-storefront-modal-open="category-nav-dialog"
+                        class="catalog-toolbar__filters-btn inline-flex shrink-0 self-start h-9 items-center gap-2 rounded-lg border border-border-subtle px-3 text-sm font-medium text-headings transition-colors cursor-pointer hover:border-primary hover:text-primary desktop:hidden">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true">
+                            <line x1="4" y1="6" x2="20" y2="6"></line>
+                            <circle cx="9" cy="6" r="2" fill="currentColor" stroke="none"></circle>
+                            <line x1="4" y1="12" x2="20" y2="12"></line>
+                            <circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"></circle>
+                            <line x1="4" y1="18" x2="20" y2="18"></line>
+                            <circle cx="7" cy="18" r="2" fill="currentColor" stroke="none"></circle>
+                        </svg>
+                        <span>@t('Filters')</span>
+                    </button>
+                    <aside class="catalog__filters hidden w-full shrink-0 desktop:block desktop:w-64">
+                        @section('category.children-nav')
                         <div class="flex flex-col gap-2 rounded-xl border border-border-subtle bg-surface-card p-5">
                             <h2 class="text-sm font-semibold text-headings m-0">@t('Categories')</h2>
                             <ul class="flex flex-col gap-1 list-none m-0 p-0">
@@ -170,7 +185,18 @@
                                 @endforeach
                             </ul>
                         </div>
+                        @show
                     </aside>
+                    {{-- Sibling of the aside, never inside it (a `hidden` ancestor would suppress showModal()). --}}
+                    <dialog id="category-nav-dialog" class="category-filters-dialog w-full max-w-sm bg-surface-card text-body rounded-lg shadow-xl p-0 border-0 backdrop:bg-backdrop/40">
+                        <div class="flex flex-col gap-4 p-4 max-h-[85vh] overflow-y-auto">
+                            <header class="flex items-center justify-between gap-3 pb-3 border-b border-border-subtle">
+                                <h2 class="font-secondary text-lg text-headings m-0">@t('Filters')</h2>
+                                <button type="button" class="inline-flex h-8 w-8 items-center justify-center text-2xl leading-none text-body hover:text-headings cursor-pointer bg-transparent border-0" data-modal-close aria-label="@t('Close')">&times;</button>
+                            </header>
+                            @yield('category.children-nav')
+                        </div>
+                    </dialog>
                 @endif
 
                 <div class="catalog__main flex min-w-0 flex-1 flex-col gap-4">
