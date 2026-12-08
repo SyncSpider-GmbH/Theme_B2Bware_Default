@@ -884,3 +884,11 @@ dialog {
    The home page and multi-widget sections keep their grid. Remove once the Builder offers content height. */
 .page:not([data-home="1"]) .b2bware-grid:has(> .b2bware-item:only-child > .b2bware-text) { grid-template-rows: none !important; grid-auto-rows: auto !important; }
 .page:not([data-home="1"]) .b2bware-grid > .b2bware-item:only-child:has(> .b2bware-text) { grid-row: auto !important; height: auto !important; overflow: visible; }
+
+/* Builder pages on phones: sections add their own side padding (often 24 px) on top of the page margin, so
+   content sat 36 px from the screen edge. Below 640 px plain sections drop it; sections with a background
+   colour run edge to edge and keep the page margin inside, so their text lines up with everything else. */
+@media (max-width: 639px) {
+    .page .b2bware-section { padding-left: 0 !important; padding-right: 0 !important; }
+    .page .b2bware-section[style*="background"] { margin-left: -.75rem; margin-right: -.75rem; padding-left: .75rem !important; padding-right: .75rem !important; }
+}
